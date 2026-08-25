@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mettawitt Odyssey Competition 2026</title>
+    
+    <!-- Google Fonts: Prompt สำหรับพาดหัว และ Sarabun สำหรับเนื้อหา เพื่อความเป็นทางการแต่อ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables สำหรับโทนสีหลัก (ม่วง-เหลือง/ทอง) */
+        :root {
+            --primary-color: #4A148C; /* ม่วงเข้ม */
+            --primary-light: #7c43bd;
+            --secondary-color: #FBC02D; /* เหลืองทอง */
+            --secondary-hover: #F9A825;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4, h5, h6, .nav-links a, .btn {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* --- Navbar --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(rgba(74, 20, 140, 0.85), rgba(74, 20, 140, 0.85)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(251, 192, 45, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 192, 45, 0.4);
+        }
+
+        /* --- Container & Sections --- */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-header .line {
+            height: 4px;
+            width: 60px;
+            background-color: var(--secondary-color);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+            font-size: 1.05rem;
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+
+        .features li i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        /* --- Activities Section --- */
+        .bg-gray {
+            background-color: var(--bg-light);
+        }
+
+        .bg-white {
+            background-color: var(--white);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .activity-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(74, 20, 140, 0.05);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px auto;
+        }
+
+        .activity-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* --- Schedule Section --- */
+        .schedule-box {
+            background: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .schedule-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .schedule-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .schedule-header p {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .schedule-body {
+            padding: 40px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .info-text p {
+            color: var(--text-gray);
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            aspect-ratio: 4/3;
+            background-color: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #212121;
+            color: #ffffff;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            font-family: 'Sarabun', sans-serif;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .footer-contact i {
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Mettawitt Odyssey
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">รายละเอียดงาน</a></li>
+                <li><a href="#activities">กิจกรรมเด่น</a></li>
+                <li><a href="#schedule">กำหนดการ</a></li>
+                <li><a href="#gallery">ภาพบรรยากาศ</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-subtitle">Open House : Mettawitt Odyssey Competition 2026</div>
+        <h1>ผจญภัยสู่โลกแห่งวิชาการ ค้นพบศักยภาพที่ไร้ขีดจำกัด</h1>
+        <p>เวทีการแข่งขันทางวิชาการและทักษะแห่งปี มาร่วมทดสอบความรู้ แสดงความสามารถ และเก็บเกี่ยวประสบการณ์ที่มีคุณค่าไปพร้อมกัน</p>
+        <a href="#apply" class="btn"><i class="fa-solid fa-pen-to-square"></i> สมัครเข้าร่วมแข่งขัน</a>
+    </section>
+
+    <!-- About / Details Section -->
+    <section id="about" class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>รายละเอียดการแข่งขัน</h2>
+                <div class="line"></div>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>งานนิทรรศการและการแข่งขันวิชาการครั้งยิ่งใหญ่</h3>
+                    <p>ขอต้อนรับนักเรียนและผู้ที่สนใจทุกท่านเข้าสู่ <strong>"Mettawitt Odyssey Competition 2026"</strong> งานที่ผสมผสานความสนุกของการผจญภัยเข้ากับความเข้มข้นทางวิชาการ เพื่อเปิดโอกาสให้เยาวชนได้แสดงศักยภาพอย่างเต็มที่</p>
+                    <p>ภายในงานพบกับการแข่งขันทักษะหลากหลายรูปแบบ ชิงทุนการศึกษา โล่รางวัล และเกียรติบัตรระดับประเทศ พร้อมทั้งนิทรรศการผลงานทางวิชาการที่น่าตื่นตาตื่นใจ</p>
+                    
+                    <ul class="features">
+                        <li><i class="fa-solid fa-circle-check"></i> <strong>เกณฑ์การให้คะแนน:</strong> ตัดสินโดยคณะกรรมการผู้ทรงคุณวุฒิ โปร่งใสและยุติธรรม</li>
+                        <li><i class="fa-solid fa-trophy"></i> <strong>ของรางวัล:</strong> ทุนการศึกษา โล่เกียรติยศ และเกียรติบัตรสำหรับผู้เข้าร่วมทุกคน</li>
+                        <li><i class="fa-solid fa-map-location-dot"></i> <strong>ผังงาน:</strong> มีจุดลงทะเบียนและแผนที่จัดกิจกรรมอำนวยความสะดวกครบครัน</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <div style="text-align: center; color: var(--primary-color); font-size: 3rem; margin-bottom: 20px;">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 style="text-align: center; color: var(--text-dark); margin-bottom: 15px;">ร่วมเป็นส่วนหนึ่งของการเดินทาง</h3>
+                    <p style="text-align: center; color: var(--text-gray);">ไม่ว่าคุณจะถนัดด้านวิทยาศาสตร์ คณิตศาสตร์ หรือภาษา เวทีนี้เปิดกว้างสำหรับทุกคนที่พร้อมจะเรียนรู้และพัฒนาตนเอง สมัครเลยวันนี้!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Activities Section -->
+    <section id="activities" class="section bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>กิจกรรมไฮไลท์ภายในงาน</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="activities-grid">
+                <!-- กิจกรรมที่ 1 -->
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>การแข่งขันตอบปัญหาวิชาการ</h3>
+                    <p>ประลองความรู้รอบตัว ครอบคลุมเนื้อหาวิทยาศาสตร์และคณิตศาสตร์ ท้าทายไหวพริบและความแม่นยำ</p>
+                </div>
+
+                <!-- กิจกรรมที่ 2 -->
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3>การแข่งขันกล่าวสุนทรพจน์</h3>
+                    <p>เวทีแสดงทักษะการสื่อสารและการใช้ภาษา ทั้งภาษาไทยและภาษาอังกฤษ หัวข้อสร้างสรรค์และทันยุคสมัย</p>
+                </div>
+
+                <!-- กิจกรรมที่ 3 -->
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3>การแข่งขันคิดเลขเร็ว</h3>
+                    <p>ท้าทายสมองประลองความไว แข่งขันการคำนวณทางคณิตศาสตร์ด้วยความรวดเร็วและถูกต้องแม่นยำ</p>
+                </div>
+
+                <!-- กิจกรรมที่ 4 -->
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3>การแข่งขันโครงงานวิทยาศาสตร์</h3>
+                    <p>นำเสนอผลงานสิ่งประดิษฐ์และนวัตกรรมทางวิทยาศาสตร์ที่สามารถนำไปต่อยอดและใช้งานได้จริง</p>
+                </div>
+
+                <!-- กิจกรรมที่ 5 -->
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Science Show สุดตื่นเต้น</h3>
+                    <p>รับชมการทดลองวิทยาศาสตร์สุดอลังการ ที่จะเปลี่ยนทฤษฎีในหนังสือให้กลายเป็นความสนุกสนานตื่นตาตื่นใจ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>กำหนดการและสถานที่จัดงาน</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="schedule-box">
+                <div class="schedule-header">
+                    <h3>Open House : Mettawitt Odyssey 2026</h3>
+                    <p>พบกันเพื่อเปิดโลกกว้างทางการศึกษา</p>
+                </div>
+                <div class="schedule-body">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-calendar-days"></i></div>
+                        <div class="info-text">
+                            <h4>วันที่จัดงาน</h4>
+                            <p>วันอังคาร - วันพฤหัสบดีที่ 8 - 9 กันยายน 2569</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>เวลา</h4>
+                            <p>08:30 - 16:30 น. (เริ่มลงทะเบียน 07:30 น.)</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-text">
+                            <h4>สถานที่</h4>
+                            <p>ณ หอประชุมไก่ฟ้าพญาลอ โรงเรียนเมตตาวิทยา</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Gallery Section -->
+    <section id="gallery" class="section bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>ภาพบรรยากาศและความสำเร็จ</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="gallery1.jpg" alt="รางวัลชนะเลิศการประกวดบรรยายธรรม">
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery2.jpg" alt="รางวัลยอดเยี่ยมการประกวดมารยาทไทย">
+                </div>
+                <div class="gallery-item">
+                    <img src="gallery3.jpg" alt="รางวัลชมเชยระดับชาติการประกวดสุนทรพจน์">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section id="apply" class="cta-section">
+        <div class="container">
+            <h2>พร้อมที่จะเริ่มต้นการผจญภัยทางวิชาการแล้วหรือยัง?</h2>
+            <p>สมัครเลยวันนี้เพื่อแสดงศักยภาพของคุณให้เป็นที่ประจักษ์ และชิงรางวัลมากมาย</p>
+            <a href="#" class="btn" style="background-color: var(--white); color: var(--primary-color);"><i class="fa-solid fa-user-plus"></i> สมัครเข้าร่วมแข่งขัน</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="font-family: 'Prompt', sans-serif;"><i class="fa-solid fa-school"></i> โรงเรียนเมตตาวิทยา</h4>
+                <p>แหล่งเรียนรู้คู่คุณธรรม มุ่งมั่นพัฒนาศักยภาพเยาวชนสู่ความเป็นเลิศทางวิชาการและทักษะชีวิต</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>เมนูลัด</h4>
+                <a href="#about">รายละเอียดงาน</a>
+                <a href="#activities">กิจกรรมการแข่งขัน</a>
+                <a href="#schedule">กำหนดการ</a>
+                <a href="#gallery">ภาพบรรยากาศ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>ติดต่อสอบถาม</h4>
+                <ul class="footer-contact" style="list-style: none; padding: 0;">
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>โทรศัพท์: 056-XXX-XXX</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>อีเมล: info@mettawitt.ac.th</span>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-facebook"></i>
+                        <span>Facebook: โรงเรียนเมตตาวิทยา</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 โรงเรียนเมตตาวิทยา (Mettawitt School). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับเปิด-ปิดเมนูบนมือถือ -->
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // ปิดเมนูเมื่อคลิกเลือกลิงก์ (สำหรับมือถือ)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
